@@ -64,4 +64,19 @@ extension Bluesky.Atproto.Test.Unit {
         #expect(try Bluesky.Atproto.Repo.Blob.coder.parse(written) == blob)
         #expect(try Bluesky.Atproto.Repo.Blob.coder.parse(#"{"ref":{"$link":"bafkreiinvented"},"mimeType":"video/mp4","size":4}"#) == blob)
     }
+
+    @Test
+    func `a DID document writes its server as the service the account's server reads`() throws {
+        let coder = Bluesky.Atproto.Server.Session.Document.coder
+        var bytes: [UInt8] = []
+        try coder.serialize(.init(server: "https://pds.example/"), into: &bytes)
+        let written = ##"{"service":[{"id":"#atproto_pds","type":"AtprotoPersonalDataServer","serviceEndpoint":"https://pds.example/"}]}"##
+        #expect(String(decoding: bytes, as: UTF8.self) == written)
+        #expect(try coder.parse(written) == .init(server: "https://pds.example/"))
+        bytes = []
+        try coder.serialize(.init(server: nil), into: &bytes)
+        #expect(String(decoding: bytes, as: UTF8.self) == #"{"service":[]}"#)
+        #expect(try coder.parse(##"{"service":[{"id":"#other","serviceEndpoint":"https://other.example"},1]}"##) == .init(server: nil))
+        #expect(throws: JSON.Error.self) { try coder.parse("[]") }
+    }
 }
