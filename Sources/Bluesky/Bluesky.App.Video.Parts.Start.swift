@@ -6,14 +6,14 @@ extension Bluesky.App.Video.Parts {
     @Coded(nulls: .omitted)
     @frozen public struct Start: JSON.Coded, Hashable, Sendable {
         @Named("sizeBytes")
-        public var size: Int
+        public var size: Cardinal
         @Named("mimeType")
         public var type: String
         public var name: String
-        public var width: Int?
-        public var height: Int?
+        public var width: Cardinal?
+        public var height: Cardinal?
 
-        public init(size: Int, type: String = Bluesky.App.Embed.Video.type, name: String, width: Int? = nil, height: Int? = nil) {
+        public init(size: Cardinal, type: String = Bluesky.App.Embed.Video.type, name: String, width: Cardinal? = nil, height: Cardinal? = nil) {
             self.size = size
             self.type = type
             self.name = name

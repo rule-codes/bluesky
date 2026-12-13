@@ -11,11 +11,11 @@ extension Bluesky.App.Richtext {
 }
 
 extension Bluesky.App.Richtext.Facet {
-    public init(start: Int, end: Int, features: [Feature]) {
+    public init(start: Cardinal, end: Cardinal, features: [Feature]) {
         self.init(index: Index(start: start, end: end), features: features)
     }
 
-    public var start: Int { index.start }
+    public var start: Cardinal { index.start }
 
-    public var end: Int { index.end }
+    public var end: Cardinal { index.end }
 }

@@ -8,13 +8,13 @@ extension Bluesky.App.Video {
         @Named("canUpload")
         public var allowed: Bool
         @Named("remainingDailyVideos")
-        public var videos: Int?
+        public var videos: Cardinal?
         @Named("remainingDailyBytes")
-        public var bytes: Int?
+        public var bytes: Cardinal?
         public var message: String?
         public var error: String?
 
-        public init(allowed: Bool, videos: Int? = nil, bytes: Int? = nil, message: String? = nil, error: String? = nil) {
+        public init(allowed: Bool, videos: Cardinal? = nil, bytes: Cardinal? = nil, message: String? = nil, error: String? = nil) {
             self.allowed = allowed
             self.videos = videos
             self.bytes = bytes

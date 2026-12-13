@@ -63,7 +63,7 @@ extension Bluesky.App.Test.Unit {
     func `every address in a text gets a link facet over its own bytes, without the marks that close a sentence`() {
         func links(_ text: String) -> [String] {
             Bluesky.App.Richtext.Facet.links(in: text).map { facet in
-                let bytes = Array(text.utf8)[facet.start..<facet.end]
+                let bytes = Array(text.utf8)[Int(clamping: facet.start)..<Int(clamping: facet.end)]
                 #expect(facet.features == [.link(String(decoding: bytes, as: UTF8.self))])
                 return String(decoding: bytes, as: UTF8.self)
             }
@@ -83,8 +83,8 @@ extension Bluesky.App.Test.Unit {
         )
         #expect(status.job == Bluesky.App.Video.Job(id: "j1", state: .completed, blob: blob))
         let parts = Bluesky.App.Video.Parts(id: "u1", size: 4, count: 3)
-        #expect((1...3).map { parts.offset(of: $0) } == [0, 4, 8])
-        #expect((1...3).map { parts.length(of: $0, in: 10) } == [4, 4, 2])
+        #expect(([1, 2, 3] as [Cardinal]).map { parts.offset(of: $0) } == [0, 4, 8])
+        #expect(([1, 2, 3] as [Cardinal]).map { parts.length(of: $0, in: 10) } == [4, 4, 2])
         #expect(Bluesky.App.Feed.Post.address(of: key, by: Bluesky.Atproto.DID(unchecked: "did:plc:invented")) == "https://bsky.app/profile/did:plc:invented/post/\(key)")
     }
 }

@@ -11,14 +11,14 @@ extension Bluesky.Atproto.Repo {
         public var ref: Link
         @Named("mimeType")
         public var type: String
-        public var size: Int
+        public var size: Cardinal
     }
 }
 
 extension Bluesky.Atproto.Repo.Blob {
-    public init(link: String, type: String, size: Int) {
+    public init(link: Bluesky.Atproto.CID, type: String, size: Cardinal) {
         self.init(kind: "blob", ref: Link(link: link), type: type, size: size)
     }
 
-    public var link: String { ref.link }
+    public var link: Bluesky.Atproto.CID { ref.link }
 }

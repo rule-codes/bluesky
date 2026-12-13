@@ -13,7 +13,7 @@ extension Bluesky.Atproto.Repo.API {
                     let key = creation.key ?? Bluesky.Atproto.TID(microseconds: UInt64(records.count + 1), clock: 0)
                     let lookup = Bluesky.Atproto.Repo.Record.Lookup(repo: did, collection: creation.collection, key: key)
                     guard records[lookup] == nil else { throw .refused(.invalid("Record already exists"), .badRequest) }
-                    let record = Bluesky.Atproto.Repo.Record(did: did, collection: creation.collection, key: key, cid: "bafyrei\(records.count + 1)")
+                    let record = Bluesky.Atproto.Repo.Record(did: did, collection: creation.collection, key: key, cid: Bluesky.Atproto.CID("bafyrei\(records.count + 1)"))
                     records[lookup] = record
                     return record
                 }

@@ -6,11 +6,11 @@ extension Bluesky.App.Richtext.Facet {
     @Coded
     @frozen public struct Index: JSON.Coded, Hashable, Sendable {
         @Named("byteStart")
-        public var start: Int
+        public var start: Cardinal
         @Named("byteEnd")
-        public var end: Int
+        public var end: Cardinal
 
-        public init(start: Int, end: Int) {
+        public init(start: Cardinal, end: Cardinal) {
             self.start = start
             self.end = end
         }

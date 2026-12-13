@@ -27,14 +27,12 @@ extension Bluesky.Atproto.Server.Session {
         confirmed: Bool? = nil,
         server: String? = nil
     ) {
-        self.init(
-            did: did,
-            handle: handle,
-            access: access,
-            refresh: refresh,
-            confirmed: confirmed,
-            document: server.map(Document.init(server:))
-        )
+        self.did = did
+        self.handle = handle
+        self.access = access
+        self.refresh = refresh
+        self.confirmed = confirmed
+        self.document = server.map(Document.init(server:))
     }
 
     public var server: String? { document?.server }

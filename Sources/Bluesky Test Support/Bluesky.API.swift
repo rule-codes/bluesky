@@ -4,7 +4,7 @@ public import HTTP_Router
 import HTTP_Router_Interface
 
 extension Bluesky.API {
-    public static func holding(_ session: Bluesky.Atproto.Server.Session, password: String, part: Int = 5 * 1_048_576) -> Self {
+    public static func holding(_ session: Bluesky.Atproto.Server.Session, password: String, part: Cardinal = 5_242_880) -> Self {
         Self(
             server: .holding(session, password: password),
             repo: .holding(of: session.did),

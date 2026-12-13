@@ -24,5 +24,5 @@ extension Bluesky.App.Embed.Video {
 
     public static let type = "video/mp4"
 
-    public static let limit = 300_000_000
+    public static let limit: Cardinal = 300_000_000
 }

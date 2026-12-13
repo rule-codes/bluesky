@@ -8,9 +8,9 @@ extension Bluesky.App.Video.Parts {
         @Named("jobId")
         public var id: String
         @Named("partNumber")
-        public var number: Int
+        public var number: Cardinal
 
-        public init(id: String, number: Int) {
+        public init(id: String, number: Cardinal) {
             self.id = id
             self.number = number
         }

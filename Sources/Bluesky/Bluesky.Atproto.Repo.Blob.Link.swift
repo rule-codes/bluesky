@@ -6,9 +6,9 @@ extension Bluesky.Atproto.Repo.Blob {
     @Coded
     @frozen public struct Link: JSON.Coded, Hashable, Sendable {
         @Named("$link")
-        public var link: String
+        public var link: Bluesky.Atproto.CID
 
-        public init(link: String) {
+        public init(link: Bluesky.Atproto.CID) {
             self.link = link
         }
     }

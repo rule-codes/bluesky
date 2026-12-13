@@ -15,7 +15,7 @@ extension Bluesky.App.Richtext.Facet {
             end = trimmed(bytes, from: index, to: end)
             if end > index + scheme {
                 let uri = String(decoding: bytes[index..<end], as: UTF8.self)
-                facets.append(Self(start: index, end: end, features: [.link(uri)]))
+                facets.append(Self(start: Cardinal(UInt(index)), end: Cardinal(UInt(end)), features: [.link(uri)]))
             }
             index = max(end, index + scheme)
         }
